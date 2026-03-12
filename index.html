@@ -37,32 +37,39 @@
   </div>
 </div>
 
+<!-- HERO -->
 <section class="hero">
   <div class="container hero-grid">
-    <div>
+    <!-- LEFT: doctor image as full background, text overlaid -->
+    <div class="hero-left">
+      <img src="image/hero/hero-doctor.png" class="hero-img" alt="Clove Dental Doctor">
       <h1>Painless Root Canal Treatment in Delhi</h1>
       <p>Expert RCT. Zero Pain. Right Here in Delhi.</p>
-      <button class="btn" style="margin-top:8px;">Book Appointment</button>
+      <button class="btn" style="margin-top:8px; width:fit-content;">📅 Book Appointment</button>
     </div>
-    <img src="image/hero/hero-doctor.png" class="hero-img" alt="Clove Dental Doctor">
+    <!-- RIGHT: form -->
     <div class="form-card">
       <h3>Get Expert Dental Guidance in Delhi</h3>
       <p class="form-sub">Book your free consultation today and take the first step towards healthy, beautiful teeth.</p>
-      <input type="text" placeholder="Name">
-      <input type="tel" placeholder="Mobile Number">
+      <input type="text" name="name" placeholder="Name">
+      <input type="tel" name="phone" placeholder="Mobile Number">
       <div class="captcha-row">
-        <input type="text" placeholder="Captcha">
+        <input type="text" name="captcha" placeholder="Captcha">
         <div class="captcha-code">1514</div>
       </div>
-      <p class="form-consent">
-        I agree to CLOVE Dental's <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
-        and consent to contact via phone, email, or SMS.
-      </p>
+      <label class="form-consent">
+       <input type="checkbox" id="consent-check">
+        <span>
+         I agree to CLOVE Dental's <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+         and consent to contact via phone, email, or SMS.
+        </span>
+      </label>
       <button class="btn btn-full">Book a Free Consultation</button>
     </div>
   </div>
 </section>
 
+<!-- TREATMENTS -->
 <section class="treatments">
   <div class="container">
     <div class="section-center">
@@ -105,27 +112,33 @@
   </div>
 </section>
 
+<!-- SMILES — single combined before/after images -->
 <section class="smiles">
   <div class="container section-center">
     <h2>Real Smiles, Real Transformations</h2>
     <p>See the life-changing results our dental implant patients enjoy</p>
     <div class="smile-grid">
-      <div class="smile-pair">
-        <img src="image/smiles/smile1.jpg">
-    </div>
-      <div class="smile-pair">
-        <img src="image/smiles/smile2.jpg">
+      <div class="smile-card">
+        <img src="image/smiles/smile1.jpg" alt="Before & After 1">
+        <div class="smile-label">Before &amp; After</div>
       </div>
-      <div class="smile-pair">
-        <img src="image/smiles/smile3.jpg">
+      <div class="smile-card">
+        <img src="image/smiles/smile2.jpg" alt="Before & After 2">
+        <div class="smile-label">Before &amp; After</div>
       </div>
-      <div class="smile-pair">
-        <img src="image/smiles/smile4.jpg"> 
+      <div class="smile-card">
+        <img src="image/smiles/smile3.jpg" alt="Before & After 3">
+        <div class="smile-label">Before &amp; After</div>
+      </div>
+      <div class="smile-card">
+        <img src="image/smiles/smile4.jpg" alt="Before & After 4">
+        <div class="smile-label">Before &amp; After</div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- WHY -->
 <section class="why">
   <div class="container why-grid">
     <div>
@@ -143,6 +156,7 @@
   </div>
 </section>
 
+<!-- PATIENTS -->
 <section class="patients">
   <div class="container">
     <div class="section-center">
@@ -178,27 +192,32 @@
   </div>
 </section>
 
+<!-- BOOKING -->
 <section class="booking">
   <div class="container">
     <div class="section-center">
       <h2>Book an Appointment With Clove Dentist in Delhi</h2>
     </div>
     <div class="booking-form">
-      <input type="text" placeholder="Name">
-      <input type="tel" placeholder="Phone">
+      <input type="text" name="name" placeholder="Name">
+      <input type="tel" name="phone" placeholder="Phone">
       <div class="captcha-row" style="margin-bottom:0;">
-        <input type="text" placeholder="Captcha" style="margin-bottom:0;">
+        <input type="text" name="captcha" placeholder="Captcha" style="margin-bottom:0;">
         <div class="captcha-code">1514</div>
       </div>
       <button class="btn">Book Free Consultation</button>
     </div>
-    <p class="form-consent" style="margin-top:12px;text-align:center;">
-      I agree to CLOVE Dental's <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
-      and consent to contact via phone, email, or SMS.
-    </p>
+   <label class="form-consent">
+       <input type="checkbox" id="consent-check">
+        <span>
+         I agree to CLOVE Dental's <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+         and consent to contact via phone, email, or SMS.
+        </span>
+      </label>
   </div>
 </section>
 
+<!-- SAFETY -->
 <section class="safety">
   <div class="container">
     <h2>Safety, Precision, and Innovation</h2>
@@ -235,6 +254,7 @@
   </div>
 </section>
 
+<!-- GOOGLE REVIEWS -->
 <section class="google">
   <div class="container">
     <h2 class="section-center">Google Reviews</h2>
@@ -275,6 +295,7 @@
   </div>
 </section>
 
+<!-- LOCATIONS -->
 <section class="locations">
   <div class="container">
     <h2>Find Us Across India</h2>
@@ -298,6 +319,7 @@
   </div>
 </section>
 
+<!-- OFFER -->
 <section class="offer">
   <div class="container">
     <div class="offer-card">
@@ -320,6 +342,7 @@
   </div>
 </section>
 
+<!-- FAQ -->
 <section class="faq">
   <div class="container">
     <div class="section-center"><h2>Frequently Asked Questions</h2></div>

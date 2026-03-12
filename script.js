@@ -36,6 +36,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
 
 
 // ── 3. FORM VALIDATION ─────────────────────────────
+// ── 3. FORM VALIDATION ─────────────────────────────
 const forms = document.querySelectorAll('.form-card, .booking');
 
 forms.forEach(formSection => {
@@ -43,30 +44,61 @@ forms.forEach(formSection => {
   if (!btn) return;
 
   btn.addEventListener('click', () => {
-    const inputs = formSection.querySelectorAll('input');
-    let allFilled = true;
+    const inputs = formSection.querySelectorAll('input[type="text"], input[type="tel"]');
+    const checkbox = formSection.querySelector('input[type="checkbox"]');
+    let allValid = true;
 
     inputs.forEach(input => {
-      if (input.value.trim() === '') {
-        input.style.borderColor = '#E8610A';  
-        allFilled = false;
-      } else {
-        input.style.borderColor = '#4CAF50';  
+      const value = input.value.trim();
+      const type  = input.type;
+      const name  = (input.name || input.placeholder || '').toLowerCase();
+      let isValid = true;
+
+      if (value === '') {
+        isValid = false;
+
+      } else if (
+        type === 'tel' ||
+        name.includes('phone') ||
+        name.includes('mobile') ||
+        name.includes('number')
+      ) {
+        isValid = /^\d+$/.test(value);
+
+      } else if (name.includes('name')) {
+        isValid = /^[a-zA-Z\s]+$/.test(value);
+
+      } else if (type === 'email' || name.includes('email')) {
+        isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
       }
+
+      input.style.borderColor = isValid ? '#4CAF50' : '#E8610A';
+      if (!isValid) allValid = false;
     });
 
-    if (allFilled) {
+    // ── Checkbox validation ──
+    if (checkbox && !checkbox.checked) {
+      checkbox.style.outline = '2px solid #E8610A';
+      allValid = false;
+    } else if (checkbox) {
+      checkbox.style.outline = 'none';
+    }
+
+    if (allValid) {
       alert('✅ Thank you! We will contact you shortly.');
       inputs.forEach(input => {
         input.value = '';
-        input.style.borderColor = '#E0D5CC';  
+        input.style.borderColor = '#E0D5CC';
       });
+      if (checkbox) {
+        checkbox.checked = false;
+        checkbox.style.outline = 'none';
+      }
     } else {
-      alert('⚠️ Please fill in all fields.');
+      alert('⚠️ Please fill all fields and accept the Terms & Privacy Policy.');
     }
   });
 });
-
 
 // ── 4. SCROLL REVEAL ANIMATION ─────────────────────
 
