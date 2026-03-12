@@ -36,7 +36,6 @@ document.querySelectorAll('.faq-question').forEach(btn => {
 
 
 // ── 3. FORM VALIDATION ─────────────────────────────
-// ── 3. FORM VALIDATION ─────────────────────────────
 const forms = document.querySelectorAll('.form-card, .booking');
 
 forms.forEach(formSection => {
@@ -46,6 +45,8 @@ forms.forEach(formSection => {
   btn.addEventListener('click', () => {
     const inputs = formSection.querySelectorAll('input[type="text"], input[type="tel"]');
     const checkbox = formSection.querySelector('input[type="checkbox"]');
+    const captchaInput = formSection.querySelector('input[placeholder="Captcha"]');
+    const captchaCode  = formSection.querySelector('.captcha-code');
     let allValid = true;
 
     inputs.forEach(input => {
@@ -70,6 +71,8 @@ forms.forEach(formSection => {
 
       } else if (type === 'email' || name.includes('email')) {
         isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      } else if (name.includes('captcha')) {
+        isValid = value === captchaCode.textContent.trim();
       }
 
       input.style.borderColor = isValid ? '#4CAF50' : '#E8610A';
@@ -90,12 +93,10 @@ forms.forEach(formSection => {
         input.value = '';
         input.style.borderColor = '#E0D5CC';
       });
-      if (checkbox) {
-        checkbox.checked = false;
-        checkbox.style.outline = 'none';
-      }
+      if (checkbox) { checkbox.checked = false; checkbox.style.outline = 'none'; }
+      if (captchaCode) captchaCode.textContent = Math.floor(1000 + Math.random() * 9000);
     } else {
-      alert('⚠️ Please fill all fields and accept the Terms & Privacy Policy.');
+      alert('⚠️ Please check your inputs. Enter the exact captcha code shown.');
     }
   });
 });
